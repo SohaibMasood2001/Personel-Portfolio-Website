@@ -16,10 +16,10 @@ Use this file to load the same content into a local SQLite database or a hosted 
 
 ```bash
 npm run seed:export
-npm run db:seed
+npm run db:seed:reset
 ```
 
-`db:seed` reads `portfolio-seed.json` and upserts into Prisma.
+`db:seed` reads `portfolio-seed.json` non-destructively: it bootstraps an empty database and inserts missing settings/content, but never updates or deletes existing rows (this is what runs on every deploy). `db:seed:reset` overwrites the database with the file's contents and deletes projects that are not in it.
 
 ### SQLite file (offline)
 

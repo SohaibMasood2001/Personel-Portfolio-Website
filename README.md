@@ -62,9 +62,12 @@ npm run db:neon:setup
 | Command | What it does |
 |---------|----------------|
 | `npm run dev` | Local site (SQLite) |
-| `npm run build` | Production build (Postgres / Vercel) |
+| `npm run build` | Production build (Postgres / Vercel); runs the non-destructive seed |
 | `npm run db:setup` | Local push schema + seed |
-| `npm run db:seed` | Reseed current DB from `data/portfolio-seed.json` |
+| `npm run db:seed` | Non-destructive seed: bootstraps an empty DB, inserts missing settings/content, never updates or deletes |
+| `npm run db:seed:insert-missing` | Also insert seed projects whose slug is missing (existing rows untouched) |
+| `npm run db:seed:reset` | **Destructive** reset to `data/portfolio-seed.json` (overwrites CMS edits, deletes projects not in the file) |
+| `npm run test:seed` | Seed logic tests (mocked Prisma, no DB) |
 | `npm run db:neon:setup` | Push + seed **Neon**, then restore SQLite client |
 | `npm run db:local:generate` | Prisma client for local SQLite |
 | `npm run seed:export` | Rebuild seed JSON/SQL from catalog |
@@ -72,7 +75,9 @@ npm run db:neon:setup
 
 ## Content & seed
 
-Project copy lives in `prisma/portfolio-catalog.ts`. Portable dumps: `data/portfolio-seed.json` / `.sql`. Edit catalog → `npm run seed:export` → `npm run db:seed` (local) or `npm run db:neon:setup` (Neon).
+Project copy lives in `prisma/portfolio-catalog.ts`. Portable dumps: `data/portfolio-seed.json` / `.sql`. Edit catalog → `npm run seed:export` → `npm run db:seed:reset` (local) to apply it.
+
+The seed that runs on every deploy (`npm run build`) is non-destructive, so edits made in the admin CMS survive redeploys. To intentionally reset a database to the seed file, run `npm run db:seed:reset` (or set `SEED_MODE=overwrite`) against that database.
 
 ## Admin CMS
 
