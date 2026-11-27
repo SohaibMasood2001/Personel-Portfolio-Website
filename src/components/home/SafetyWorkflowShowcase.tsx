@@ -9,10 +9,7 @@ import { usePrefersReducedMotion } from "@/lib/hooks/useParallax";
 export function SafetyWorkflowShowcase() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const prefersReducedMotion =
-    typeof usePrefersReducedMotion === "function"
-      ? usePrefersReducedMotion()
-      : false;
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const containerVariants = {
     hidden: { opacity: 0 },

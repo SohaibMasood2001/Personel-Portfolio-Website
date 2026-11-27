@@ -450,31 +450,27 @@ export function DualHireDemo({ onCycleComplete }: AgentDemoProps = {}) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let t1: ReturnType<typeof setTimeout> | undefined;
-    let t2: ReturnType<typeof setTimeout> | undefined;
-    let t3: ReturnType<typeof setTimeout> | undefined;
-
     if (reduced) {
-      t1 = setTimeout(() => {
+      const t = setTimeout(() => {
         if (stillThis()) startApply();
       }, 500);
-      return () => clearTimeout(t1);
+      return () => clearTimeout(t);
     }
 
     setShowHand(false);
     setHandPress(false);
 
-    t1 = setTimeout(() => {
+    const t1 = setTimeout(() => {
       if (!stillThis()) return;
       setShowHand(true);
     }, 400);
 
-    t2 = setTimeout(() => {
+    const t2 = setTimeout(() => {
       if (!stillThis()) return;
       setHandPress(true);
     }, 400 + 800);
 
-    t3 = setTimeout(() => {
+    const t3 = setTimeout(() => {
       if (!stillThis()) return;
       startApply();
     }, 400 + 800 + 160);
